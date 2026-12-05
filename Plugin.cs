@@ -35,7 +35,7 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
 
     public void ApplyBrandingCss(bool enable)
     {
-        var branding = _serverConfigManager.GetConfiguration<BrandingOptions>("branding");
+        var branding = (BrandingOptions)_serverConfigManager.GetConfiguration("branding");
         var currentCss = branding.CustomCss ?? string.Empty;
 
         if (enable)
