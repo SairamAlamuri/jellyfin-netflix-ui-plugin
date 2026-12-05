@@ -1,0 +1,11 @@
+﻿[
+  {
+    "guid": "c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f",
+    "name": "Netflix UI Theme",
+    "description": "Adds a configurable Netflix-inspired dark theme, card hover zoom, and custom accent color settings inside Jellyfin.",
+    "overview": "A configurable Netflix-inspired dark UI theme plugin for Jellyfin.",
+    "owner": "SairamAlamuri",
+    "category": "General",
+    "versions": []
+  }
+]

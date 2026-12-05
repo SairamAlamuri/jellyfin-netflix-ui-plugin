@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Netflix UI Theme</title>
+</head>
+<body>
+    <div id="NetflixUiConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="NetflixUiConfigForm">
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableNetflixTheme" name="EnableNetflixTheme" type="checkbox" is="emby-checkbox" />
+                            <span>Enable Netflix Dark UI</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Applies the dark #141414 background, translucent header, and styled controls.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableHoverZoom" name="EnableHoverZoom" type="checkbox" is="emby-checkbox" />
+                            <span>Enable Card Hover Zoom</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Smoothly enlarges posters and thumbnails on hover.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="AccentColor">Accent Color (Hex)</label>
+                        <input id="AccentColor" name="AccentColor" type="text" is="emby-input" />
+                        <div class="fieldDescription">Primary highlight color for buttons and progress bars (default: #e50914).</div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            var NetflixUiConfig = {
+                pluginUniqueId: 'c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f'
+            };
+
+            document.querySelector('#NetflixUiConfigPage')
+                .addEventListener('pageshow', function () {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(NetflixUiConfig.pluginUniqueId).then(function (config) {
+                        document.querySelector('#EnableNetflixTheme').checked = config.EnableNetflixTheme !== false;
+                        document.querySelector('#EnableHoverZoom').checked = config.EnableHoverZoom !== false;
+                        document.querySelector('#AccentColor').value = config.AccentColor || '#e50914';
+                        Dashboard.hideLoadingMsg();
+                    });
+                });
+
+            document.querySelector('#NetflixUiConfigForm')
+                .addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(NetflixUiConfig.pluginUniqueId).then(function (config) {
+                        config.EnableNetflixTheme = document.querySelector('#EnableNetflixTheme').checked;
+                        config.EnableHoverZoom = document.querySelector('#EnableHoverZoom').checked;
+                        config.AccentColor = document.querySelector('#AccentColor').value || '#e50914';
+                        ApiClient.updatePluginConfiguration(NetflixUiConfig.pluginUniqueId, config).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        });
+                    });
+                    return false;
+                });
+        </script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+﻿name: Release Jellyfin Plugin
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build & Package Plugin
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          dotnet publish -c Release -o ./publish
+          mkdir -p ./pkg ./artifacts
+          cp ./publish/JellyfinNetflixUi.dll ./pkg/
+          cat <<EOF > ./pkg/meta.json
+          {
+            "guid": "c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f",
+            "name": "Netflix UI Theme",
+            "description": "Adds a configurable Netflix-inspired dark theme, card hover zoom, and custom accent color settings inside Jellyfin.",
+            "overview": "A configurable Netflix-inspired dark UI theme plugin for Jellyfin.",
+            "owner": "SairamAlamuri",
+            "category": "General",
+            "version": "${VERSION}.0",
+            "changelog": "Release ${VERSION}",
+            "targetAbi": "12.4.0.0",
+            "timestamp": "$TIMESTAMP",
+            "assemblies": [
+              "JellyfinNetflixUi.dll"
+            ]
+          }
+          EOF
+          cd ./pkg && zip -r ../artifacts/JellyfinNetflixUi_${VERSION}.0.zip . && cd ..
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ./artifacts/*.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Update manifest.json
+        env:
+          SERVER_URL: ${{ github.server_url }}
+          REPO_NAME: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          ZIP_FILE="JellyfinNetflixUi_${VERSION}.0.zip"
+          CHECKSUM=$(md5sum ./artifacts/$ZIP_FILE | awk '{print $1}')
+          TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          SOURCE_URL="${SERVER_URL}/${REPO_NAME}/releases/download/${TAG_NAME}/${ZIP_FILE}"
+
+          cat <<EOF > manifest.json
+          [
+            {
+              "guid": "c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f",
+              "name": "Netflix UI Theme",
+              "description": "Adds a configurable Netflix-inspired dark theme, card hover zoom, and custom accent color settings inside Jellyfin.",
+              "overview": "A configurable Netflix-inspired dark UI theme plugin for Jellyfin.",
+              "owner": "SairamAlamuri",
+              "category": "General",
+              "versions": [
+                {
+                  "version": "${VERSION}.0",
+                  "changelog": "Release ${VERSION}",
+                  "targetAbi": "12.4.0.0",
+                  "sourceUrl": "$SOURCE_URL",
+                  "checksum": "$CHECKSUM",
+                  "timestamp": "$TIMESTAMP"
+                }
+              ]
+            }
+          ]
+          EOF
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add manifest.json
+          git commit -m "Update manifest.json for ${TAG_NAME}"
+          git push origin HEAD:main

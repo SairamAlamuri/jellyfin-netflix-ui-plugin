@@ -1,0 +1,58 @@
+﻿:root {
+  --nf-bg: #141414;
+  --nf-surface: #181818;
+  --nf-red: #e50914;
+  --nf-red-hover: #f40612;
+  --nf-text: #ffffff;
+}
+
+body, .backgroundContainer, .mainDrawer, .drawer-open {
+  background-color: var(--nf-bg) !important;
+  color: var(--nf-text) !important;
+}
+
+.skinHeader, .skinHeader-withBackground {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.88) 10%, rgba(20, 20, 20, 0) 100%) !important;
+  backdrop-filter: blur(8px);
+}
+
+.button-submit, .emby-button.raised.button-submit, .playedIndicator, .countIndicator {
+  background-color: var(--nf-red) !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+
+.button-submit:hover, .emby-button.raised.button-submit:hover {
+  background-color: var(--nf-red-hover) !important;
+}
+
+.itemProgressBarForeground, .mdl-slider-background-lower {
+  background-color: var(--nf-red) !important;
+}
+
+.mdl-slider::-webkit-slider-thumb {
+  background: var(--nf-red) !important;
+}
+
+.cardBox {
+  border-radius: 6px !important;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.28s ease !important;
+}
+
+.card:hover .cardBox, .card:focus .cardBox {
+  transform: scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75) !important;
+  z-index: 10;
+}
+
+.sectionTitle {
+  font-weight: 700 !important;
+  letter-spacing: 0.3px;
+  color: var(--nf-text) !important;
+}
+
+.detailPagePrimaryContainer {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.4) 0%, var(--nf-bg) 100%) !important;
+}
