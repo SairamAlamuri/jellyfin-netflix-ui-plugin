@@ -1,4 +1,4 @@
-﻿[
+[
   {
     "guid": "c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f",
     "name": "Netflix UI Theme",
@@ -6,6 +6,15 @@
     "overview": "A configurable Netflix-inspired dark UI theme plugin for Jellyfin.",
     "owner": "SairamAlamuri",
     "category": "General",
-    "versions": []
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "Release 1.0.0",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/SairamAlamuri/jellyfin-netflix-ui-plugin/releases/download/v1.0.0/JellyfinNetflixUi_1.0.0.0.zip",
+        "checksum": "130d50ce508c6351eb17477f4d0d04c5",
+        "timestamp": "2026-12-05T20:47:52Z"
+      }
+    ]
   }
 ]
