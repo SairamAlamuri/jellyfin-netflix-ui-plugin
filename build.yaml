@@ -1,6 +1,6 @@
 ﻿name: "Netflix UI Theme"
 guid: "c4d9e8f1-3b7a-4c2d-9e6f-1a8b5c3d7e9f"
-version: "1.0.0.0"
+version: "1.0.1.0"
 targetAbi: "12.4.0.0"
 framework: "net8.0"
 overview: "A configurable Netflix-inspired dark UI theme plugin for Jellyfin."

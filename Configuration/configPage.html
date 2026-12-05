@@ -12,9 +12,9 @@
                     <div class="checkboxContainer checkboxContainer-withDescription">
                         <label class="emby-checkbox-label">
                             <input id="EnableNetflixTheme" name="EnableNetflixTheme" type="checkbox" is="emby-checkbox" />
-                            <span>Enable Netflix Dark UI</span>
+                            <span>Enable Netflix Dark UI (Auto-Activate)</span>
                         </label>
-                        <div class="fieldDescription checkboxFieldDescription">Applies the dark #141414 background, translucent header, and styled controls.</div>
+                        <div class="fieldDescription checkboxFieldDescription">Automatically injects and activates the Netflix UI across Jellyfin when enabled, and removes it when unchecked.</div>
                     </div>
 
                     <div class="checkboxContainer checkboxContainer-withDescription">
@@ -33,7 +33,7 @@
 
                     <div>
                         <button is="emby-button" type="submit" class="raised button-submit block emby-button">
-                            <span>Save</span>
+                            <span>Save &amp; Apply Theme</span>
                         </button>
                     </div>
                 </form>
@@ -66,6 +66,9 @@
                         config.AccentColor = document.querySelector('#AccentColor').value || '#e50914';
                         ApiClient.updatePluginConfiguration(NetflixUiConfig.pluginUniqueId, config).then(function (result) {
                             Dashboard.processPluginConfigurationUpdateResult(result);
+                            setTimeout(function () {
+                                window.location.reload();
+                            }, 500);
                         });
                     });
                     return false;
